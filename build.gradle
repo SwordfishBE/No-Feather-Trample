@@ -6,14 +6,11 @@ group = project.maven_group
 base { archivesName = project.archives_base_name }
 repositories {
     mavenCentral()
-    maven { url = 'https://maven.terraformersmc.com/releases/' }
 }
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    // Development client only; Mod Menu remains optional and is not bundled.
-    localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 def resourceVersion = project.version.toString()
 processResources {
