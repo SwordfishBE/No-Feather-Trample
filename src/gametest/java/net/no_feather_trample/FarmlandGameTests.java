@@ -29,12 +29,12 @@ public class FarmlandGameTests {
                 .getMetadata().getDependencies().stream()
                 .filter(entry -> entry.getModId().equals("minecraft")).findFirst().orElseThrow();
         for (String id : new String[] { "26.4-snapshot-6", "26.4-snapshot-7", "26.4-snapshot-10",
-                "26.4-pre-1", "26.4-rc-1", "26.4" }) {
+                "26.4-pre-1", "26.4-rc-1", "26.4", "26.4.1-rc-1", "26.4.1" }) {
             h.assertTrue(dependency.matches(Version.parse(McVersionLookup.normalizeVersion(id,
                     McVersionLookup.getRelease(id)))), "Supported Minecraft version: " + id);
         }
         for (String id : new String[] { "26.3", "26.4-snapshot-1", "26.4-snapshot-5",
-                "26.4.1-pre-1", "26.4.1", "26.5-snapshot-1", "26.5", "27.1" }) {
+                "26.4.2-pre-1", "26.4.2", "26.5-snapshot-1", "26.5", "27.1" }) {
             h.assertTrue(!dependency.matches(Version.parse(McVersionLookup.normalizeVersion(id,
                     McVersionLookup.getRelease(id)))), "Excluded Minecraft version: " + id);
         }
